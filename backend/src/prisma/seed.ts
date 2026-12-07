@@ -1,11 +1,12 @@
 import "dotenv/config";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
+import bcrypt from "bcryptjs";
 import { PrismaClient } from "../generated/prisma/client.js";
 import { Role } from "../generated/prisma/enums.js";
-import bcrypt from "bcryptjs";
+import { databaseConfig } from "./database.js";
 
 const prisma = new PrismaClient({
-  adapter: new PrismaMariaDb(process.env.DATABASE_URL ?? ""),
+  adapter: new PrismaMariaDb(databaseConfig()),
 });
 
 async function main() {
